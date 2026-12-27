@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#5578f6">
+<meta name="description" content="MKP APP — учёба, игры, аниме, расписание и ИИ-помощник в одном месте">
+<title>MKP APP — Учёба, игры и развлечения</title>
+<style>
+:root{
+  --bg:#f0f3fa;--card:#fff;--ink:#152038;--muted:#6b7a94;
+  --blue:#5578f6;--blue2:#e8eeff;--line:#e4e9f4;
+  --shadow:0 8px 28px #24365b0c;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--purple:#8b5cf6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}
+button{border:0;cursor:pointer}
+.app{max-width:560px;margin:auto;min-height:100dvh;padding:0 16px 115px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 12px;position:sticky;top:0;background:var(--bg);z-index:4}
+.brand{font-size:22px;font-weight:850;letter-spacing:-.8px}
+.brand span{color:var(--blue)}
+.avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#5578f6,#8b5cf6);display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
+.streak{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-size:13px;font-weight:700}
+.hello{font-size:24px;font-weight:800;letter-spacing:-.6px;margin:6px 0 2px}
+.sub{color:var(--muted);margin-bottom:14px;font-size:14px}
+.hero{background:linear-gradient(125deg,#5578f6 0%,#7c6af0 50%,#a78bfa 100%);color:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 32px #5578f640;position:relative;overflow:hidden}
+.hero small{opacity:.85;font-size:11px;letter-spacing:.5px}
+.hero h2{margin:6px 0;font-size:20px}
+.hero p{margin:0 0 12px;opacity:.9;font-size:14px}
+.whitebtn{background:#fff;color:#4969e8;border-radius:12px;padding:10px 14px;font-weight:750;font-size:14px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}
+.sectionhead h3{margin:0;font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile,.card,.screen{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.tile{min-height:100px;text-align:left;color:var(--ink);transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.ico{width:36px;height:36px;border-radius:11px;background:var(--blue2);display:grid;place-items:center;font-size:18px;margin-bottom:8px}
+.tile b{display:block;font-size:14px}
+.tile small{color:var(--muted);font-size:12px}
+.quick{display:flex;gap:8px;overflow:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.quick button{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink);font-size:13px}
+.page{display:none}
+.page.active{display:block}
+.backtitle{font-size:21px;font-weight:850;margin:10px 0 14px;display:flex;align-items:center;gap:8px}
+.field{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none;margin:4px 0 8px;color:var(--ink)}
+.primary{background:var(--blue);color:#fff;border-radius:12px;padding:12px 15px;font-weight:750}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{min-width:0;flex:1}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);padding:12px;border-radius:14px;margin:6px 0}
+.item small{display:block;color:var(--muted);margin-top:2px;font-size:12px}
+.pill{background:#eef2ff;color:#536fe0;border-radius:20px;padding:4px 9px;font-size:11px;white-space:nowrap}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px max(8px,calc((100vw - 540px)/2)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);z-index:5}
+.nav button{background:transparent;color:#8992a5;font-size:10px;padding:3px 0}
+.nav button span{display:block;font-size:20px;margin-bottom:1px}
+.nav button.active{color:var(--blue);font-weight:800}
+.bigtime{font-size:28px;font-weight:850;letter-spacing:-1px}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.calc button{padding:15px 0;border-radius:12px;background:#f1f4fb;font-weight:750}
+.calc button.op{background:#eaf0ff;color:#4969e8}
+.calc .equal{background:var(--blue);color:#fff}
+.gamebox{background:linear-gradient(145deg,#eef2ff,#f8f9ff);border-radius:18px;padding:18px;text-align:center;margin-bottom:12px}
+.tap{width:130px;height:130px;border-radius:50%;background:linear-gradient(145deg,#7793ff,#4e6ff0);color:white;font-size:18px;font-weight:850;box-shadow:0 10px 24px #5578f644;margin:16px auto}
+.empty{color:var(--muted);text-align:center;padding:20px 8px}
+.tag{font-size:11px;color:#6077d9;background:#eef2ff;border-radius:7px;padding:3px 7px;display:inline-block}
+.countdown-box{background:linear-gradient(135deg,#5578f6,#8b5cf6);color:#fff;border-radius:18px;padding:16px;margin-bottom:14px;text-align:center}
+.countdown-box .label{opacity:.85;font-size:12px}
+.countdown-box .time{font-size:30px;font-weight:850;letter-spacing:-1px;margin:4px 0}
+.countdown-box .event-name{font-size:14px;opacity:.95}
+.tabs{display:flex;gap:7px;margin-bottom:12px;overflow:auto;-webkit-overflow-scrolling:touch}
+.tabs button{padding:8px 13px;border-radius:11px;background:#fff;border:1px solid var(--line);color:var(--ink);white-space:nowrap;font-size:13px}
+.tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.poster{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer}
+.poster .img{height:130px;background:linear-gradient(135deg,#dbe4ff,#c7d2fe);display:grid;place-items:center;font-size:40px}
+.poster .info{padding:9px 11px}
+.poster b{display:block;font-size:13px;line-height:1.3}
+.poster small{color:var(--muted);font-size:11px}
+.badge{display:inline-block;font-size:10px;padding:2px 6px;border-radius:5px;background:#eef2ff;color:#536fe0;margin-top:3px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}
+.admin-card h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.btn-sm{padding:7px 11px;border-radius:9px;font-size:12px;font-weight:650}
+.btn-danger{background:#fee2e2;color:#b91c1c}
+.btn-ok{background:#dcfce7;color:#15803d}
+.btn-blue{background:var(--blue2);color:var(--blue)}
+.list-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.list-item:last-child{border-bottom:0}
+.player-box{background:#0f172a;border-radius:15px;aspect-ratio:16/9;display:grid;place-items:center;color:#94a3b8;margin:10px 0;position:relative;overflow:hidden}
+.player-box iframe,.player-box video{width:100%;height:100%;border:0}
+.season-list{display:flex;gap:7px;overflow:auto;margin:8px 0}
+.season-list button{padding:7px 11px;border-radius:9px;background:#f1f4fb;white-space:nowrap;font-size:13px}
+.season-list button.active{background:var(--blue);color:#fff}
+.ep-list{max-height:200px;overflow:auto}
+.ep-item{display:flex;justify-content:space-between;align-items:center;padding:9px;border-radius:11px;background:#f8fafc;margin:5px 0;cursor:pointer}
+.ep-item:active,.ep-item.active{background:var(--blue2)}
+.status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
+.status-dot.ok{background:var(--green)}.status-dot.wait{background:var(--orange)}.status-dot.err{background:var(--red)}
+.helper-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.helper-btn{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;text-align:left}
+.helper-btn b{display:block;margin-bottom:3px;font-size:14px}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#152038;color:#fff;padding:11px 16px;border-radius:13px;font-size:13px;z-index:30;opacity:0;transition:.25s;pointer-events:none;max-width:90%}
+.toast.show{opacity:1}
+.game-list{display:grid;gap:10px}
+.game-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;box-shadow:var(--shadow)}
+.game-card:active{transform:scale(.98)}
+.game-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.game-card b{display:block;font-size:15px}
+.game-card small{color:var(--muted);font-size:12px}
+.score-board{display:flex;justify-content:space-around;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.score-board div{text-align:center}
+.score-board .num{font-size:22px;font-weight:800;color:var(--blue)}
+.score-board .lbl{font-size:11px;color:var(--muted)}
+.chat-box{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:420px}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.45}
+.msg.bot{background:var(--blue2);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fafbff}
+.chat-input input{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+.chat-input button{background:var(--blue);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700}
+.daily-card{background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:16px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.daily-card .ico{font-size:28px}
+.xp-bar{height:8px;background:#e4e9f4;border-radius:4px;overflow:hidden;margin-top:6px}
+.xp-fill{height:100%;background:linear-gradient(90deg,#5578f6,#8b5cf6);border-radius:4px;transition:width .4s}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.memory-card{aspect-ratio:1;border-radius:12px;background:#e8eeff;display:grid;place-items:center;font-size:24px;cursor:pointer;transition:transform .2s,background .2s}
+.memory-card.flipped,.memory-card.matched{background:#fff;border:2px solid var(--blue)}
+.memory-card.matched{opacity:.6}
+.snake-canvas{background:#0f172a;border-radius:14px;width:100%;max-width:320px;margin:12px auto;display:block;touch-action:none}
+.reaction-btn{width:160px;height:160px;border-radius:50%;background:linear-gradient(145deg,#34d399,#10b981);color:#fff;font-size:18px;font-weight:800;margin:20px auto;box-shadow:0 10px 24px #10b98144}
+.quiz-opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:6px 0;border-radius:12px;background:#f1f4fb;border:2px solid transparent;font-weight:600}
+.quiz-opt:active,.quiz-opt.selected{border-color:var(--blue);background:var(--blue2)}
+.quiz-opt.correct{border-color:var(--green);background:#dcfce7}
+.quiz-opt.wrong{border-color:var(--red);background:#fee2e2}
+.share-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;margin-top:12px}
+.level-badge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#5578f6,#8b5cf6);color:#fff;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">MKP <span>APP</span></div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <div class="streak">🪙 <span id="coinsNum">0</span></div>
+      <div class="streak" id="streakBadge">🔥 <span id="streakNum">0</span></div>
+      <div class="avatar" onclick="go('profile')" id="userAvatar">M</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hello" id="helloText">Привет! 👋</div>
+      <div class="sub">Учись, играй, смотри — всё в одном месте</div>
+
+      <div class="daily-card" id="dailyCard" onclick="claimDaily()">
+        <div class="ico">🎁</div>
+        <div style="flex:1">
+          <b>Ежедневная награда</b>
+          <div class="muted" id="dailyStatus">Нажми, чтобы получить +50 XP</div>
+          <div class="xp-bar"><div class="xp-fill" id="xpBar" style="width:0%"></div></div>
+        </div>
+        <div class="level-badge">Ур. <span id="levelNum">1</span></div>
+      </div>
+
+      <div class="hero">
+        <small>ТВОЁ ПРОСТРАНСТВО</small>
+        <h2>Добро пожаловать в MKP</h2>
+        <p>Игры, ИИ-помощник, аниме, расписание и учёба</p>
+        <button class="whitebtn" onclick="go('ai')">Спросить ИИ-помощника →</button>
+      </div>
+
+      <div class="sectionhead"><h3>Быстрый доступ</h3></div>
+      <div class="tiles">
+        <button class="tile" onclick="go('cinema')"><div class="ico">🎬</div><b>Кино и аниме</b><small>Каталог и просмотр</small></button>
+        <button class="tile" onclick="go('games')"><div class="ico">🎮</div><b>Мини-игры</b><small>6 игр · рекорды</small></button>
+        <button class="tile" onclick="go('ai')"><div class="ico">🤖</div><b>ИИ-помощник</b><small>Учёба и советы</small></button>
+        <button class="tile" onclick="go('schedule')"><div class="ico">🗓️</div><b>Расписание</b><small>Уроки и тренировки</small></button>
+        <button class="tile" onclick="go('study')"><div class="ico">✨</div><b>Учёба</b><small>Помощь по предметам</small></button>
+        <button class="tile" onclick="go('tools')"><div class="ico">🧮</div><b>Инструменты</b><small>Калькулятор и др.</small></button>
+      </div>
+
+      <div class="sectionhead"><h3>Популярно сейчас</h3></div>
+      <div class="quick">
+        <button onclick="go('games')">🎮 Играть</button>
+        <button onclick="go('ai')">🤖 Спросить ИИ</button>
+        <button onclick="go('cinema')">🎬 Смотреть</button>
+        <button onclick="go('schedule')">＋ Занятие</button>
+      </div>
+
+      <div class="share-box">
+        <b>Пригласи друзей</b>
+        <p class="muted" style="margin:6px 0 10px">Поделись — получи <b>+1000 XP</b>. Чем больше людей, тем быстрее подключим плеер</p>
+        <button class="primary" style="width:100%" onclick="shareApp()">Поделиться · +1000 XP</button>
+      </div>
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <section id="ai" class="page">
+      <div class="backtitle">🤖 ИИ-помощник</div>
+      <div class="chat-box">
+        <div class="chat-msgs" id="chatMsgs">
+          <div class="msg bot">Привет! Я твой помощник по учёбе и не только. Спроси про математику, русский, английский, физику — или просто поболтаем. Чем помочь?</div>
+        </div>
+        <div class="chat-input">
+          <input id="chatInput" placeholder="Напиши вопрос..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button onclick="sendChat()">➤</button>
+        </div>
+      </div>
+      <div class="quick" style="margin-top:10px">
+        <button onclick="quickAsk('Объясни теорему Пифагора')">📐 Пифагор</button>
+        <button onclick="quickAsk('Как решать квадратные уравнения?')">✖️ Уравнения</button>
+        <button onclick="quickAsk('Правила правописания -тся/-ться')">📝 -тся/-ться</button>
+        <button onclick="quickAsk('Дай совет как лучше учиться')">💡 Совет</button>
+      </div>
+    </section>
+
+    <!-- CINEMA -->
+    <section id="cinema" class="page">
+      <div class="backtitle">🎬 Кино и аниме</div>
+      <div class="tabs" id="cinemaTabs">
+        <button class="active" data-filter="all" onclick="filterCatalog('all')">Все</button>
+        <button data-filter="anime" onclick="filterCatalog('anime')">Аниме</button>
+        <button data-filter="movie" onclick="filterCatalog('movie')">Фильмы</button>
+        <button data-filter="series" onclick="filterCatalog('series')">Сериалы</button>
+      </div>
+      <div class="catalog" id="catalog"></div>
+      <p class="muted" style="margin-top:12px">Контент из админ-панели. Плеер подключается после 2000 посетителей/сутки.</p>
+    </section>
+
+    <section id="watch" class="page">
+      <div class="backtitle"><button onclick="go('cinema')" style="background:transparent;font-size:18px">←</button><span id="watchTitle">Просмотр</span></div>
+      <div class="player-box" id="playerBox">
+        <div style="text-align:center;padding:16px"><div style="font-size:36px">▶</div><div>Плеер</div><small style="color:#64748b">VideoHub / iframe</small></div>
+      </div>
+      <div class="screen"><b id="watchMeta">—</b><p class="muted" id="watchDesc" style="margin:6px 0 0"></p></div>
+      <div class="sectionhead"><h3>Сезоны</h3></div>
+      <div class="season-list" id="seasonList"></div>
+      <div class="sectionhead"><h3>Серии</h3></div>
+      <div class="ep-list" id="epList"></div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games" class="page">
+      <div class="backtitle">🎮 Мини-игры</div>
+      <div class="score-board">
+        <div><div class="num" id="totalGames">0</div><div class="lbl">Игр</div></div>
+        <div><div class="num" id="bestScore">0</div><div class="lbl">Рекорд</div></div>
+        <div><div class="num" id="gameCoins">0</div><div class="lbl">🪙 Монеты</div></div>
+      </div>
+
+      <div class="screen" style="margin-bottom:12px">
+        <b>🛒 Магазин предметов</b>
+        <p class="muted" style="margin:4px 0 10px">Каждые 10 уровней — много монет. Трать на бонусы в играх!</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="helper-btn" onclick="buyItem('x2',250)">
+            <b>✖️2 Очки</b>
+            <small class="muted">250 🪙 · Есть: <span id="item_x2">0</span></small>
+          </button>
+          <button class="helper-btn" onclick="buyItem('time',200)">
+            <b>⏱ +5 сек</b>
+            <small class="muted">200 🪙 · Есть: <span id="item_time">0</span></small>
+          </button>
+          <button class="helper-btn" onclick="buyItem('hint',150)">
+            <b>💡 Подсказка</b>
+            <small class="muted">150 🪙 · Есть: <span id="item_hint">0</span></small>
+          </button>
+          <button class="helper-btn" onclick="buyItem('shield',350)">
+            <b>🛡️ Щит</b>
+            <small class="muted">350 🪙 · Есть: <span id="item_shield">0</span></small>
+          </button>
+        </div>
+      </div>
+
+      <div class="sectionhead"><h3>Выбери игру</h3></div>
+      <div class="game-list" id="gameList">
+        <div class="game-card" onclick="startGameMode('tap')">
+          <div class="game-ico" style="background:#e0e7ff">👆</div>
+          <div><b>Тап-челлендж</b><small>Нажимай быстрее · можно +5 сек / x2</small></div>
+        </div>
+        <div class="game-card" onclick="startGameMode('memory')">
+          <div class="game-ico" style="background:#fce7f3">🧠</div>
+          <div><b>Память</b><small>Найди пары · можно подсказку</small></div>
+        </div>
+        <div class="game-card" onclick="startGameMode('reaction')">
+          <div class="game-ico" style="background:#d1fae5">⚡</div>
+          <div><b>Реакция</b><small>Нажми на зелёный · x2 очки</small></div>
+        </div>
+        <div class="game-card" onclick="startGameMode('math')">
+          <div class="game-ico" style="background:#fef3c7">🔢</div>
+          <div><b>Математика</b><small>10 примеров · подсказка / x2</small></div>
+        </div>
+        <div class="game-card" onclick="startGameMode('quiz')">
+          <div class="game-ico" style="background:#ede9fe">❓</div>
+          <div><b>Викторина</b><small>Вопросы · подсказка убирает 1 вариант</small></div>
+        </div>
+        <div class="game-card" onclick="startGameMode('snake')">
+          <div class="game-ico" style="background:#dcfce7">🐍</div>
+          <div><b>Змейка</b><small>Классика · щит = 1 жизнь</small></div>
+        </div>
+      </div>
+      <div id="gameArea" style="display:none"></div>
+    </section>
+
+    <!-- MUSIC -->
+    <section id="music" class="page">
+      <div class="backtitle">🎵 Музыка</div>
+      <div class="screen">
+        <b>Импорт с устройства</b>
+        <p class="muted">Файлы остаются на телефоне</p>
+        <input id="audioFiles" class="field" type="file" accept="audio/*" multiple>
+        <div id="tracks" class="muted">Пока нет треков</div>
+      </div>
+      <div class="screen"><b id="trackName">Плеер</b><audio id="player" controls style="width:100%;margin-top:10px"></audio></div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="schedule" class="page">
+      <div class="backtitle">🗓️ Расписание</div>
+      <div class="countdown-box" id="nextEventBox">
+        <div class="label">До следующего занятия</div>
+        <div class="time" id="nextTimer">—</div>
+        <div class="event-name" id="nextEventName">Нет предстоящих</div>
+      </div>
+      <div class="tabs">
+        <button class="active" data-type="all" onclick="filterEvents('all')">Все</button>
+        <button data-type="Урок" onclick="filterEvents('Урок')">Уроки</button>
+        <button data-type="Тренировка" onclick="filterEvents('Тренировка')">Тренировки</button>
+        <button data-type="Домашнее задание" onclick="filterEvents('Домашнее задание')">ДЗ</button>
+      </div>
+      <div class="screen">
+        <b>Добавить занятие</b>
+        <input id="eventTitle" class="field" placeholder="Например, английский">
+        <div class="row">
+          <input id="eventDate" class="field" type="date">
+          <input id="eventTime" class="field" type="time">
+        </div>
+        <select id="eventType" class="field">
+          <option>Урок</option><option>Тренировка</option><option>Домашнее задание</option><option>Другое</option>
+        </select>
+        <button class="primary" style="width:100%" onclick="addEvent()">Добавить</button>
+      </div>
+      <div class="sectionhead"><h3>Предстоящие</h3><span class="muted" id="eventCount">0</span></div>
+      <div id="events"><div class="empty">Расписание пустое</div></div>
+    </section>
+
+    <!-- STUDY -->
+    <section id="study" class="page">
+      <div class="backtitle">✨ Учёба</div>
+      <div class="screen">
+        <b>Предмет</b>
+        <select id="subject" class="field">
+          <option>Русский язык</option><option>Английский язык</option><option>Математика</option>
+          <option>Физика</option><option>Информатика</option><option>История</option><option>Биология</option>
+        </select>
+        <textarea id="question" class="field" rows="3" placeholder="Вопрос или условие задания..."></textarea>
+        <button class="primary" style="width:100%" onclick="studyHelp()">Спросить ИИ</button>
+        <div id="studyResult" class="muted" style="margin-top:10px"></div>
+      </div>
+      <button class="primary" style="width:100%;margin-top:10px;background:#8b5cf6" onclick="go('ai')">Открыть полный чат с ИИ →</button>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools" class="page">
+      <div class="backtitle">🧮 Инструменты</div>
+      <div class="screen">
+        <b>Калькулятор</b>
+        <input id="calcDisplay" class="field" value="0" readonly style="font-size:24px;text-align:right;font-weight:800">
+        <div class="calc">
+          <button onclick="calcIn('7')">7</button><button onclick="calcIn('8')">8</button><button onclick="calcIn('9')">9</button><button class="op" onclick="calcIn('/')">÷</button>
+          <button onclick="calcIn('4')">4</button><button onclick="calcIn('5')">5</button><button onclick="calcIn('6')">6</button><button class="op" onclick="calcIn('*')">×</button>
+          <button onclick="calcIn('1')">1</button><button onclick="calcIn('2')">2</button><button onclick="calcIn('3')">3</button><button class="op" onclick="calcIn('-')">−</button>
+          <button onclick="calcIn('0')">0</button><button onclick="calcIn('.')">.</button><button class="op" onclick="calcClear()">C</button><button class="op" onclick="calcIn('+')">+</button>
+          <button class="equal" style="grid-column:span 4" onclick="calcEqual()">=</button>
+        </div>
+      </div>
+      <div class="sectionhead"><h3>Помощники</h3></div>
+      <div class="helper-grid">
+        <button class="helper-btn" onclick="openHelper('timer')"><b>⏱ Таймер</b><small class="muted">Обратный отсчёт</small></button>
+        <button class="helper-btn" onclick="openHelper('notes')"><b>📝 Заметки</b><small class="muted">Быстрые записи</small></button>
+        <button class="helper-btn" onclick="openHelper('convert')"><b>🔄 Конвертер</b><small class="muted">Единицы</small></button>
+        <button class="helper-btn" onclick="openHelper('random')"><b>🎲 Рандом</b><small class="muted">Случайное число</small></button>
+      </div>
+      <div id="helperPanel" class="screen" style="display:none;margin-top:12px"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="page">
+      <div class="backtitle">👤 Профиль</div>
+      <div class="screen" style="text-align:center">
+        <div class="avatar" style="width:64px;height:64px;margin:0 auto 10px;font-size:24px" id="profileAvatar">M</div>
+        <b id="profileName">Пользователь</b>
+        <div class="muted">Уровень <span id="profileLevel">1</span> · <span id="profileXP">0</span> XP</div>
+        <div class="xp-bar" style="margin:10px 0"><div class="xp-fill" id="profileXPBar" style="width:0%"></div></div>
+      </div>
+      <div class="score-board" style="margin-top:12px">
+        <div><div class="num" id="pStreak">0</div><div class="lbl">Дней</div></div>
+        <div><div class="num" id="pGames">0</div><div class="lbl">Игр</div></div>
+        <div><div class="num" id="pCoins">0</div><div class="lbl">🪙 Монеты</div></div>
+      </div>
+      <div class="screen" style="margin-top:10px">
+        <b>Инвентарь</b>
+        <div class="list-item"><span>✖️2 Очки</span><span class="pill" id="item_x2">0</span></div>
+        <div class="list-item"><span>⏱ +5 сек</span><span class="pill" id="item_time">0</span></div>
+        <div class="list-item"><span>💡 Подсказка</span><span class="pill" id="item_hint">0</span></div>
+        <div class="list-item"><span>🛡️ Щит</span><span class="pill" id="item_shield">0</span></div>
+        <p class="muted" style="margin-top:8px">Каждые 10 уровней получаешь много монет (уровень × 50)</p>
+      </div>
+      <div class="screen" style="margin-top:12px">
+        <b>Имя</b>
+        <input id="nameInput" class="field" placeholder="Как тебя зовут?">
+        <button class="primary" style="width:100%" onclick="saveName()">Сохранить</button>
+      </div>
+      <div class="screen" style="margin-top:12px">
+        <b>⚙ Админ-панель</b>
+        <p class="muted">Управление контентом, плеером и базой</p>
+        <button class="btn-sm btn-blue" style="width:100%" onclick="go('admin')">Открыть админку</button>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="admin" class="page">
+      <div class="backtitle">⚙ Админ-панель</div>
+      <div class="tabs" id="adminTabs">
+        <button class="active" data-tab="content" onclick="adminTab('content')">Контент</button>
+        <button data-tab="video" onclick="adminTab('video')">Видео</button>
+        <button data-tab="player" onclick="adminTab('player')">Плеер</button>
+        <button data-tab="stats" onclick="adminTab('stats')">Статистика</button>
+      </div>
+      <div id="admin-content" class="admin-panel">
+        <div class="screen">
+          <b>Добавить тайтл</b>
+          <input id="cTitle" class="field" placeholder="Название">
+          <div class="row">
+            <select id="cType" class="field"><option value="anime">Аниме</option><option value="movie">Фильм</option><option value="series">Сериал</option></select>
+            <input id="cYear" class="field" type="number" placeholder="Год">
+          </div>
+          <input id="cPoster" class="field" placeholder="Эмодзи постера">
+          <textarea id="cDesc" class="field" rows="2" placeholder="Описание"></textarea>
+          <button class="primary" style="width:100%" onclick="addContent()">Добавить</button>
+        </div>
+        <div class="sectionhead"><h3>База</h3><span class="muted" id="contentCount">0</span></div>
+        <div id="contentList"></div>
+      </div>
+      <div id="admin-video" class="admin-panel" style="display:none">
+        <div class="screen">
+          <b>Сезоны и серии</b>
+          <select id="vTitleSelect" class="field" onchange="loadSeasonsForAdmin()"></select>
+          <div class="row">
+            <input id="vSeason" class="field" type="number" placeholder="Сезон" value="1">
+            <input id="vEpCount" class="field" type="number" placeholder="Серий" value="12">
+          </div>
+          <input id="vVoice" class="field" placeholder="Озвучка">
+          <input id="vSource" class="field" placeholder="URL / iframe плеера">
+          <button class="primary" style="width:100%" onclick="addSeason()">Добавить сезон</button>
+        </div>
+        <div id="seasonsAdmin"></div>
+      </div>
+      <div id="admin-player" class="admin-panel" style="display:none">
+        <div class="screen">
+          <b>Подключение VideoHub / CDN</b>
+          <p class="muted">Требования: от 2000 уников/сутки, Метрика, VideoHub первым</p>
+          <input id="playerSite" class="field" placeholder="https://site.ru">
+          <input id="playerTraffic" class="field" placeholder="Уников в сутки">
+          <input id="playerContact" class="field" placeholder="Telegram / email">
+          <input id="playerEmbed" class="field" placeholder="Код iframe плеера">
+          <button class="primary" style="width:100%" onclick="savePlayerConfig()">Сохранить</button>
+        </div>
+        <div class="screen" style="margin-top:10px">
+          <div class="list-item"><span>Сайт</span><span id="cfgSite" class="muted">—</span></div>
+          <div class="list-item"><span>Плеер</span><span id="cfgPlayer" class="muted">—</span></div>
+        </div>
+      </div>
+      <div id="admin-stats" class="admin-panel" style="display:none">
+        <div class="admin-grid">
+          <div class="admin-card"><h4>Тайтлов</h4><div class="bigtime" id="statTitles">0</div></div>
+          <div class="admin-card"><h4>Сезонов</h4><div class="bigtime" id="statSeasons">0</div></div>
+          <div class="admin-card"><h4>Серий</h4><div class="bigtime" id="statEps">0</div></div>
+          <div class="admin-card"><h4>Занятий</h4><div class="bigtime" id="statEvents">0</div></div>
+        </div>
+        <div class="screen" style="margin-top:10px">
+          <button class="btn-sm btn-blue" style="width:100%;margin-bottom:6px" onclick="exportDB()">Экспорт JSON</button>
+          <button class="btn-sm btn-danger" style="width:100%" onclick="if(confirm('Очистить базу?'))clearDB()">Очистить базу</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="nav">
+  <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Главная</button>
+  <button data-page="games" onclick="go('games')"><span>🎮</span>Игры</button>
+  <button data-page="ai" onclick="go('ai')"><span>🤖</span>ИИ</button>
+  <button data-page="cinema" onclick="go('cinema')"><span>▣</span>Кино</button>
+  <button data-page="schedule" onclick="go('schedule')"><span>▦</span>План</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== STORAGE & USER ===== */
+const DB={get(k,d){try{return JSON.parse(localStorage.getItem('mkp_'+k))??d}catch{return d}},set(k,v){localStorage.setItem('mkp_'+k,JSON.stringify(v))}};
+let user=DB.get('user',{name:'',xp:0,level:1,streak:0,lastDaily:'',gamesPlayed:0,bestScore:0,coins:0,items:{x2:0,time:0,hint:0,shield:0}});
+if(user.coins==null)user.coins=0;
+if(!user.items)user.items={x2:0,time:0,hint:0,shield:0};
+function saveUser(){DB.set('user',user);updateUI()}
+function addXP(n){
+  user.xp+=n;
+  let leveled=false;
+  while(user.xp>=user.level*100){
+    user.xp-=user.level*100;
+    user.level++;
+    leveled=true;
+    if(user.level%10===0){
+      const reward=user.level*50;
+      user.coins+=reward;
+      toast('🎉 Уровень '+user.level+'! +'+reward+' монет 🪙');
+    } else {
+      toast('🎉 Новый уровень '+user.level+'!');
+    }
+  }
+  saveUser();
+}
+function addCoins(n){user.coins+=n;saveUser()}
+function updateUI(){
+  document.getElementById('streakNum').textContent=user.streak;
+  document.getElementById('levelNum').textContent=user.level;
+  document.getElementById('xpBar').style.width=Math.min(100,user.xp/(user.level*100)*100)+'%';
+  const totalXPEl=document.getElementById('totalXP');if(totalXPEl)totalXPEl.textContent=user.xp+(user.level-1)*100;
+  const tg=document.getElementById('totalGames');if(tg)tg.textContent=user.gamesPlayed;
+  const bs=document.getElementById('bestScore');if(bs)bs.textContent=user.bestScore;
+  const pl=document.getElementById('profileLevel');if(pl)pl.textContent=user.level;
+  const px=document.getElementById('profileXP');if(px)px.textContent=user.xp+' / '+(user.level*100);
+  const pb=document.getElementById('profileXPBar');if(pb)pb.style.width=Math.min(100,user.xp/(user.level*100)*100)+'%';
+  const ps=document.getElementById('pStreak');if(ps)ps.textContent=user.streak;
+  const pg=document.getElementById('pGames');if(pg)pg.textContent=user.gamesPlayed;
+  const pbe=document.getElementById('pBest');if(pbe)pbe.textContent=user.bestScore;
+  const coinsEl=document.getElementById('coinsNum');if(coinsEl)coinsEl.textContent=user.coins;
+  const pCoins=document.getElementById('pCoins');if(pCoins)pCoins.textContent=user.coins;
+  const gCoins=document.getElementById('gameCoins');if(gCoins)gCoins.textContent=user.coins;
+  const name=user.name||'Пользователь';
+  document.getElementById('profileName').textContent=name;
+  document.getElementById('helloText').textContent=user.name?`Привет, ${user.name}! 👋`:'Привет! 👋';
+  const av=(user.name||'M')[0].toUpperCase();
+  document.getElementById('userAvatar').textContent=av;
+  document.getElementById('profileAvatar').textContent=av;
+  const today=new Date().toDateString();
+  document.getElementById('dailyStatus').textContent=user.lastDaily===today?'Уже получено сегодня ✓':'Нажми, чтобы получить +50 XP';
+  updateItemsUI();
+}
+function updateItemsUI(){
+  ['x2','time','hint','shield'].forEach(k=>{
+    const el=document.getElementById('item_'+k);
+    if(el)el.textContent=user.items[k]||0;
+  });
+}
+function claimDaily(){
+  const today=new Date().toDateString();
+  if(user.lastDaily===today){toast('Уже получено сегодня');return}
+  const yesterday=new Date(Date.now()-86400000).toDateString();
+  user.streak=user.lastDaily===yesterday?user.streak+1:1;
+  user.lastDaily=today;
+  const bonusCoins=10+user.streak*5;
+  user.coins+=bonusCoins;
+  addXP(50);
+  toast('🎁 +50 XP и +'+bonusCoins+' 🪙! Серия: '+user.streak+' дн.');
+}
+function saveName(){
+  user.name=document.getElementById('nameInput').value.trim();
+  saveUser();toast('Имя сохранено');
+}
+function buyItem(key,price){
+  if((user.coins||0)<price){toast('Не хватает монет 🪙');return}
+  user.coins-=price;
+  user.items[key]=(user.items[key]||0)+1;
+  saveUser();
+  toast('Куплено! Осталось '+user.coins+' 🪙');
+}
+function useItem(key){
+  if((user.items[key]||0)<1)return false;
+  user.items[key]--;
+  saveUser();
+  return true;
+}
+function shareApp(){
+  const url=location.href;
+  const doShare=()=>{
+    addXP(1000);
+    toast('🎉 +1000 XP за то, что поделился!');
+  };
+  if(navigator.share){
+    navigator.share({title:'MKP APP',text:'Учёба, игры, аниме и ИИ в одном приложении!',url})
+      .then(doShare)
+      .catch(()=>{ navigator.clipboard?.writeText(url); doShare(); });
+  } else {
+    navigator.clipboard?.writeText(url);
+    doShare();
+  }
+}
+
+/* ===== NAV ===== */
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo(0,0);
+  if(id==='cinema')renderCatalog();
+  if(id==='admin'){renderContentList();fillTitleSelect();updateStats();loadPlayerCfg()}
+  if(id==='schedule'){renderEvents();updateNextEvent()}
+  if(id==='games'){document.getElementById('gameList').style.display='grid';document.getElementById('gameArea').style.display='none'}
+  if(id==='profile')document.getElementById('nameInput').value=user.name||'';
+  updateUI();
+}
+
+/* ===== AI CHAT ===== */
+const AI_KB={
+  'пифагор': 'Теорема Пифагора: в прямоугольном треугольнике квадрат гипотенузы равен сумме квадратов катетов.\n\na² + b² = c²\n\nГде c — гипотенуза (сторона напротив прямого угла), a и b — катеты.\n\nПример: если катеты 3 и 4, то гипотенуза = √(9+16) = 5.',
+  'квадратн': 'Квадратное уравнение: ax² + bx + c = 0\n\nДискриминант: D = b² − 4ac\n\n• D > 0 → два корня: x = (−b ± √D) / 2a\n• D = 0 → один корень: x = −b / 2a\n• D < 0 → нет действительных корней\n\nПример: x² − 5x + 6 = 0 → D=1 → x₁=2, x₂=3',
+  'тся': 'Правило -тся / -ться:\n\n• Если вопрос «что делает?» → -тся (пишется, учится)\n• Если вопрос «что делать?» → -ться (писаться, учиться)\n\nПодсказка: подставь «он/она» — если звучит «тса» → -тся, если «ться» → -ться.',
+  'учить': 'Советы для эффективной учёбы:\n\n1. Техника Помодоро: 25 мин учёба + 5 мин отдых\n2. Объясняй материал вслух (метод Фейнмана)\n3. Повторяй через день, неделю, месяц\n4. Сон 7–9 часов — память закрепляется во сне\n5. Убирай телефон на время занятий',
+  'привет': 'Привет! Рад тебя видеть 😊 Чем могу помочь — учёба, игры, или просто поболтать?',
+  'помощь': 'Я могу:\n• Объяснить темы по математике, русскому, физике\n• Помочь с правилами\n• Дать советы по учёбе\n• Просто поддержать\n\nПросто напиши вопрос!',
+  'физик': 'Физика — наука о природе. Основные разделы: механика, термодинамика, электричество, оптика, атомная физика.\n\nФормулы, которые стоит знать:\n• v = s/t (скорость)\n• F = ma (второй закон Ньютона)\n• E = mc² (энергия)\n• P = UI (мощность тока)\n\nСпроси конкретную тему!',
+  'английск': 'English tips:\n• Present Simple: I/you/we/they + V, he/she/it + V-s\n• Past Simple: V-ed / 2nd form\n• Present Continuous: am/is/are + V-ing\n\nUseful phrases:\nHow are you? — How are you doing?\nI don\'t understand — Could you repeat?\n\nAsk me to translate or explain any rule!',
+  'аниме': 'Люблю аниме! 🌸 В разделе «Кино» можешь добавить свои тайтлы через админку. Популярные: Атака титанов, Наруто, Ван Пис, Клинок, рассекающий демонов.\n\nКакое аниме смотришь?',
+  'игр': 'В разделе «Игры» есть 6 мини-игр: Тап-челлендж, Память, Реакция, Математика, Викторина и Змейка. Играй, зарабатывай XP и повышай уровень!'
+};
+function aiReply(text){
+  const t=text.toLowerCase();
+  for(const[k,v] of Object.entries(AI_KB)){if(t.includes(k))return v}
+  if(/\d+\s*[\+\-\*\/×÷]\s*\d+/.test(t)){
+    try{const e=t.replace(/×/g,'*').replace(/÷/g,'/').match(/[\d\+\-\*\/\.\s]+/);if(e){const r=Function('"use strict";return('+e[0]+')')();return `Ответ: ${r}`}}catch{}
+  }
+  if(t.includes('спасибо')||t.includes('благодар'))return 'Пожалуйста! Обращайся, когда понадобится 😊';
+  if(t.includes('как дела')||t.includes('как ты'))return 'Отлично, готов помогать! А у тебя как дела с учёбой?';
+  if(t.length<3)return 'Напиши вопрос подробнее — помогу!';
+  return 'Интересный вопрос! Пока я работаю в демо-режиме и лучше всего отвечаю на темы: математика, русский, физика, английский, советы по учёбе и аниме.\n\nПопробуй спросить, например:\n• «Объясни теорему Пифагора»\n• «Правила -тся/-ться»\n• «Как лучше учиться?»\n\nИли открой раздел Учёба для подготовки запроса.';
+}
+function sendChat(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();if(!text)return;
+  input.value='';
+  const box=document.getElementById('chatMsgs');
+  box.innerHTML+=`<div class="msg user">${esc(text)}</div>`;
+  box.scrollTop=box.scrollHeight;
+  setTimeout(()=>{
+    const reply=aiReply(text);
+    box.innerHTML+=`<div class="msg bot">${esc(reply).replace(/\n/g,'<br>')}</div>`;
+    box.scrollTop=box.scrollHeight;
+    addXP(5);
+  },400+Math.random()*600);
+}
+function quickAsk(q){document.getElementById('chatInput').value=q;sendChat()}
+
+/* ===== GAMES ===== */
+function startGameMode(mode){
+  document.getElementById('gameList').style.display='none';
+  const area=document.getElementById('gameArea');
+  area.style.display='block';
+  if(mode==='tap')renderTapGame(area);
+  else if(mode==='memory')renderMemoryGame(area);
+  else if(mode==='reaction')renderReactionGame(area);
+  else if(mode==='math')renderMathGame(area);
+  else if(mode==='quiz')renderQuizGame(area);
+  else if(mode==='snake')renderSnakeGame(area);
+}
+function endGame(score,xp){
+  user.gamesPlayed++;
+  if(score>user.bestScore)user.bestScore=score;
+  const gainedXP=xp||Math.min(30,Math.floor(score/2));
+  const gainedCoins=Math.max(1,Math.floor(score/10));
+  user.coins+=gainedCoins;
+  addXP(gainedXP);
+  saveUser();
+  toast(`+${gainedXP} XP · +${gainedCoins} 🪙 · Счёт: ${score}`);
+}
+function backToGames(){
+  document.getElementById('gameList').style.display='grid';
+  document.getElementById('gameArea').style.display='none';
+  updateUI();
+}
+
+/* Tap */
+function renderTapGame(area){
+  area.innerHTML=`<div class="gamebox"><div class="tag">ТАП-ЧЕЛЛЕНДЖ</div>
+    <div class="bigtime" id="gTime">10.0</div>
+    <button class="tap" id="tapBtn">ЖМИ!</button>
+    <h3>Очки: <span id="gScore">0</span></h3>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0">
+      <button class="btn-sm btn-blue" onclick="activateTapBoost('time')" id="btnTime">⏱ +5 сек (${user.items.time||0})</button>
+      <button class="btn-sm btn-blue" onclick="activateTapBoost('x2')" id="btnX2">✖️2 (${user.items.x2||0})</button>
+    </div>
+    <button class="primary" onclick="runTap()">Старт</button>
+    <button class="btn-sm" style="margin-top:8px;background:#f1f4fb" onclick="backToGames()">← Назад</button></div>`;
+  window._tap={s:0,p:false,t:null,mult:1,extra:0};
+}
+function activateTapBoost(type){
+  if(window._tap.p){toast('Нельзя во время игры');return}
+  if(type==='time'){
+    if(!useItem('time')){toast('Нет предмета ⏱');return}
+    window._tap.extra=5;
+    toast('⏱ +5 секунд активировано');
+    document.getElementById('btnTime').textContent='⏱ +5 сек ('+(user.items.time||0)+')';
+  } else if(type==='x2'){
+    if(!useItem('x2')){toast('Нет предмета ✖️2');return}
+    window._tap.mult=2;
+    toast('✖️2 очки активированы');
+    document.getElementById('btnX2').textContent='✖️2 ('+(user.items.x2||0)+')';
+  }
+}
+function runTap(){
+  const g=window._tap;g.s=0;g.p=true;
+  const duration=(10+(g.extra||0))*1000;
+  const end=Date.now()+duration;
+  document.getElementById('gScore').textContent=0;
+  document.getElementById('tapBtn').onclick=()=>{if(g.p){g.s+=g.mult||1;document.getElementById('gScore').textContent=g.s}};
+  clearInterval(g.t);
+  g.t=setInterval(()=>{
+    const left=Math.max(0,end-Date.now());
+    document.getElementById('gTime').textContent=(left/1000).toFixed(1);
+    if(!left){g.p=false;clearInterval(g.t);document.getElementById('gTime').textContent='Готово!';endGame(g.s);g.mult=1;g.extra=0}
+  },50);
+}
+
+/* Memory */
+function renderMemoryGame(area){
+  const emojis=['🍎','🚗','🌟','🎵','🐱','⚽','🍕','🚀'];
+  const cards=[...emojis,...emojis].sort(()=>Math.random()-0.5);
+  area.innerHTML=`<div class="gamebox"><div class="tag">ПАМЯТЬ</div>
+    <div>Ходы: <b id="memMoves">0</b> · Найдено: <b id="memFound">0</b>/8</div>
+    <div class="memory-grid" id="memGrid"></div>
+    <button class="btn-sm" style="background:#f1f4fb" onclick="backToGames()">← Назад</button></div>`;
+  const grid=document.getElementById('memGrid');
+  let flipped=[],found=0,moves=0,lock=false;
+  cards.forEach((e,i)=>{
+    const c=document.createElement('div');c.className='memory-card';c.dataset.v=e;c.dataset.i=i;c.textContent='?';
+    c.onclick=()=>{
+      if(lock||c.classList.contains('flipped')||c.classList.contains('matched'))return;
+      c.classList.add('flipped');c.textContent=e;flipped.push(c);
+      if(flipped.length===2){
+        moves++;document.getElementById('memMoves').textContent=moves;lock=true;
+        if(flipped[0].dataset.v===flipped[1].dataset.v){
+          flipped.forEach(x=>x.classList.add('matched'));found++;
+          document.getElementById('memFound').textContent=found;flipped=[];lock=false;
+          if(found===8){endGame(Math.max(10,100-moves*3),40);toast('🎉 Все пары найдены!')}
+        }else setTimeout(()=>{flipped.forEach(x=>{x.classList.remove('flipped');x.textContent='?'});flipped=[];lock=false},600);
+      }
+    };
+    grid.appendChild(c);
+  });
+}
+
+/* Reaction */
+function renderReactionGame(area){
+  area.innerHTML=`<div class="gamebox"><div class="tag">РЕАКЦИЯ</div>
+    <p class="muted" id="reactMsg">Нажми «Готов», потом жми когда кнопка станет зелёной</p>
+    <button class="reaction-btn" id="reactBtn" style="background:#94a3b8">Жди...</button>
+    <div class="bigtime" id="reactTime">—</div>
+    <button class="primary" onclick="runReaction()">Готов</button>
+    <button class="btn-sm" style="margin-top:8px;background:#f1f4fb" onclick="backToGames()">← Назад</button></div>`;
+}
+function runReaction(){
+  const btn=document.getElementById('reactBtn');
+  document.getElementById('reactMsg').textContent='Жди зелёного...';
+  document.getElementById('reactTime').textContent='—';
+  btn.style.background='#94a3b8';btn.textContent='Жди...';btn.onclick=()=>{
+    document.getElementById('reactMsg').textContent='Слишком рано! 😅';btn.onclick=null;
+  };
+  const delay=1500+Math.random()*3000;
+  setTimeout(()=>{
+    const start=Date.now();
+    btn.style.background='linear-gradient(145deg,#34d399,#10b981)';btn.textContent='ЖМИ!';
+    btn.onclick=()=>{
+      const ms=Date.now()-start;
+      document.getElementById('reactTime').textContent=ms+' мс';
+      document.getElementById('reactMsg').textContent=ms<200?'Молния! ⚡':ms<350?'Отлично!':ms<500?'Хорошо':'Можно быстрее';
+      btn.onclick=null;
+      endGame(Math.max(0,500-ms),Math.min(25,Math.floor(30-ms/20)));
+    };
+  },delay);
+}
+
+/* Math race */
+function renderMathGame(area){
+  area.innerHTML=`<div class="gamebox"><div class="tag">МАТЕМАТИКА</div>
+    <div>Вопрос <b id="mathQ">1</b>/10 · Очки: <b id="mathS">0</b></div>
+    <div class="bigtime" id="mathExpr" style="margin:16px 0">—</div>
+    <input id="mathAns" class="field" type="number" placeholder="Ответ" style="text-align:center;font-size:20px">
+    <button class="primary" style="width:100%" onclick="checkMath()">Ответить</button>
+    <button class="btn-sm" style="margin-top:8px;background:#f1f4fb" onclick="backToGames()">← Назад</button></div>`;
+  window._math={n:0,s:0};nextMath();
+}
+function nextMath(){
+  const g=window._math;g.n++;
+  if(g.n>10){endGame(g.s*10,g.s*5);document.getElementById('mathExpr').textContent='Готово! '+g.s+'/10';return}
+  document.getElementById('mathQ').textContent=g.n;
+  const a=1+Math.floor(Math.random()*12),b=1+Math.floor(Math.random()*12);
+  const ops=['+','-','*'];const op=ops[Math.floor(Math.random()*3)];
+  let ans;if(op==='+')ans=a+b;else if(op==='-')ans=a-b;else ans=a*b;
+  g.ans=ans;
+  document.getElementById('mathExpr').textContent=`${a} ${op==='*'?'×':op} ${b} = ?`;
+  document.getElementById('mathAns').value='';
+  document.getElementById('mathAns').focus();
+}
+function checkMath(){
+  const g=window._math;
+  const v=+document.getElementById('mathAns').value;
+  if(v===g.ans){g.s++;document.getElementById('mathS').textContent=g.s;toast('Верно! ✓')}
+  else toast('Неверно. Ответ: '+g.ans);
+  nextMath();
+}
+
+/* Quiz */
+const QUIZ=[
+  {q:'Сколько будет 7 × 8?',opts:['54','56','64','48'],a:1},
+  {q:'Столица Японии?',opts:['Сеул','Пекин','Токио','Осака'],a:2},
+  {q:'Кто написал «Войну и мир»?',opts:['Достоевский','Толстой','Пушкин','Чехов'],a:1},
+  {q:'Формула воды?',opts:['CO₂','H₂O','O₂','NaCl'],a:1},
+  {q:'В каком аниме главные герои сражаются с титанами?',opts:['Наруто','Атака титанов','Блич','Ван Пис'],a:1},
+  {q:'Сколько градусов в прямом угле?',opts:['45','90','180','360'],a:1},
+  {q:'Какой газ мы вдыхаем?',opts:['Углекислый','Азот','Кислород','Водород'],a:2},
+  {q:'2³ = ?',opts:['6','8','9','4'],a:1},
+];
+function renderQuizGame(area){
+  area.innerHTML=`<div class="gamebox"><div class="tag">ВИКТОРИНА</div>
+    <div>Вопрос <b id="quizN">1</b>/8 · Очки: <b id="quizS">0</b></div>
+    <p id="quizQ" style="font-weight:700;margin:14px 0;font-size:16px"></p>
+    <div id="quizOpts"></div>
+    <button class="btn-sm" style="margin-top:10px;background:#f1f4fb" onclick="backToGames()">← Назад</button></div>`;
+  window._quiz={n:0,s:0,list:[...QUIZ].sort(()=>Math.random()-0.5).slice(0,8)};
+  nextQuiz();
+}
+function nextQuiz(){
+  const g=window._quiz;
+  if(g.n>=g.list.length){endGame(g.s*15,g.s*6);document.getElementById('quizQ').textContent='Готово! Правильных: '+g.s;document.getElementById('quizOpts').innerHTML='';return}
+  const item=g.list[g.n];
+  document.getElementById('quizN').textContent=g.n+1;
+  document.getElementById('quizQ').textContent=item.q;
+  document.getElementById('quizOpts').innerHTML=item.opts.map((o,i)=>
+    `<button class="quiz-opt" onclick="answerQuiz(${i})">${o}</button>`).join('');
+}
+function answerQuiz(i){
+  const g=window._quiz;const item=g.list[g.n];
+  const btns=document.querySelectorAll('.quiz-opt');
+  btns.forEach((b,idx)=>{b.onclick=null;if(idx===item.a)b.classList.add('correct');if(idx===i&&i!==item.a)b.classList.add('wrong')});
+  if(i===item.a){g.s++;document.getElementById('quizS').textContent=g.s}
+  g.n++;
+  setTimeout(nextQuiz,800);
+}
+
+/* Snake */
+function renderSnakeGame(area){
+  area.innerHTML=`<div class="gamebox"><div class="tag">ЗМЕЙКА</div>
+    <div>Счёт: <b id="snakeS">0</b></div>
+    <canvas class="snake-canvas" id="snakeC" width="280" height="280"></canvas>
+    <p class="muted">Свайпы или стрелки</p>
+    <button class="btn-sm btn-blue" style="margin-bottom:8px" onclick="if(useItem('shield')){window._snakeShield=true;toast('🛡️ Щит активен');this.textContent='🛡️ Щит ON'}else toast('Нет щита')">🛡️ Щит (${user.items.shield||0})</button>
+    <button class="primary" onclick="runSnake()">Старт</button>
+    <button class="btn-sm" style="margin-top:8px;background:#f1f4fb" onclick="stopSnake();backToGames()">← Назад</button></div>`;
+  window._snakeShield=false;
+}
+let snakeTimer=null;
+function stopSnake(){clearInterval(snakeTimer)}
+function runSnake(){
+  stopSnake();
+  const canvas=document.getElementById('snakeC');const ctx=canvas.getContext('2d');
+  const S=14,W=20,H=20;
+  let snake=[{x:10,y:10}],dir={x:1,y:0},food={x:15,y:10},score=0,alive=true;
+  let shield=!!window._snakeShield;window._snakeShield=false;
+  function placeFood(){food={x:Math.floor(Math.random()*W),y:Math.floor(Math.random()*H)};if(snake.some(s=>s.x===food.x&&s.y===food.y))placeFood()}
+  function draw(){
+    ctx.fillStyle='#0f172a';ctx.fillRect(0,0,280,280);
+    ctx.fillStyle='#34d399';snake.forEach((s,i)=>{ctx.fillRect(s.x*S,s.y*S,S-1,S-1)});
+    ctx.fillStyle='#f59e0b';ctx.fillRect(food.x*S,food.y*S,S-1,S-1);
+  }
+  function step(){
+    if(!alive)return;
+    const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+    if(head.x<0||head.x>=W||head.y<0||head.y>=H||snake.some(s=>s.x===head.x&&s.y===head.y)){
+      if(shield){shield=false;toast('🛡️ Щит спас!');dir={x:-dir.x,y:-dir.y};return}
+      alive=false;stopSnake();endGame(score,Math.min(40,score*2));return;
+    }
+    snake.unshift(head);
+    if(head.x===food.x&&head.y===food.y){score++;document.getElementById('snakeS').textContent=score;placeFood()}
+    else snake.pop();
+    draw();
+  }
+  document.onkeydown=e=>{
+    if(e.key==='ArrowUp'&&dir.y===0)dir={x:0,y:-1};
+    if(e.key==='ArrowDown'&&dir.y===0)dir={x:0,y:1};
+    if(e.key==='ArrowLeft'&&dir.x===0)dir={x:-1,y:0};
+    if(e.key==='ArrowRight'&&dir.x===0)dir={x:1,y:0};
+  };
+  let tx,ty;
+  canvas.ontouchstart=e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;e.preventDefault()};
+  canvas.ontouchend=e=>{
+    const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>Math.abs(dy)){if(dx>20&&dir.x===0)dir={x:1,y:0};if(dx<-20&&dir.x===0)dir={x:-1,y:0}}
+    else{if(dy>20&&dir.y===0)dir={x:0,y:1};if(dy<-20&&dir.y===0)dir={x:0,y:-1}}
+  };
+  draw();snakeTimer=setInterval(step,140);
+}
+
+/* ===== CONTENT ===== */
+let content=DB.get('content',[
+  {id:1,title:'Атака титанов',type:'anime',year:2013,poster:'⚔️',desc:'Эрен и друзья против титанов.',seasons:[{num:1,voice:'Anilibria',source:'',eps:[{n:1,title:'К тебе, 2000 лет спустя'},{n:2,title:'Тот день'}]}]},
+  {id:2,title:'Матрица',type:'movie',year:1999,poster:'🕶️',desc:'Нео узнаёт правду.',seasons:[]},
+  {id:3,title:'Клинок, рассекающий демонов',type:'anime',year:2019,poster:'🗡️',desc:'Танджиро становится охотником.',seasons:[{num:1,voice:'Anilibria',source:'',eps:[{n:1,title:'Жестокость'},{n:2,title:'Учитель Саканобу'}]}]},
+  {id:4,title:'Игра престолов',type:'series',year:2011,poster:'🐉',desc:'Борьба за Железный трон.',seasons:[{num:1,voice:'LostFilm',source:'',eps:[{n:1,title:'Зима близко'}]}]}
+]);
+let catalogFilter='all',currentWatch=null,currentSeason=0;
+function saveContent(){DB.set('content',content)}
+function typeLabel(t){return{anime:'Аниме',movie:'Фильм',series:'Сериал'}[t]||t}
+function renderCatalog(){
+  const box=document.getElementById('catalog');
+  let list=catalogFilter==='all'?content:content.filter(c=>c.type===catalogFilter);
+  if(!list.length){box.innerHTML='<div class="empty" style="grid-column:1/-1">Нет контента</div>';return}
+  box.innerHTML=list.map(c=>`<div class="poster" onclick="openWatch(${c.id})">
+    <div class="img">${esc(c.poster||'🎬')}</div>
+    <div class="info"><b>${esc(c.title)}</b><small>${c.year||''} · ${typeLabel(c.type)}</small>
+    <div class="badge">${(c.seasons&&c.seasons.length)?c.seasons.length+' сезон':'фильм'}</div></div></div>`).join('');
+}
+function filterCatalog(f){catalogFilter=f;document.querySelectorAll('#cinemaTabs button').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));renderCatalog()}
+function openWatch(id){
+  currentWatch=content.find(c=>c.id===id);if(!currentWatch)return;currentSeason=0;
+  document.getElementById('watchTitle').textContent=currentWatch.title;
+  document.getElementById('watchMeta').textContent=`${typeLabel(currentWatch.type)} · ${currentWatch.year||'—'}`;
+  document.getElementById('watchDesc').textContent=currentWatch.desc||'';
+  renderSeasons();document.getElementById('playerBox').innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:36px">▶</div><div>Выберите серию</div></div>`;
+  go('watch');
+}
+function renderSeasons(){
+  const seasons=currentWatch.seasons||[];
+  const sBox=document.getElementById('seasonList');
+  if(!seasons.length){sBox.innerHTML='<span class="muted">Нет сезонов</span>';document.getElementById('epList').innerHTML='<div class="empty">Нет серий</div>';return}
+  sBox.innerHTML=seasons.map((s,i)=>`<button class="${i===currentSeason?'active':''}" onclick="currentSeason=${i};renderSeasons()">Сезон ${s.num}</button>`).join('');
+  const s=seasons[currentSeason];
+  document.getElementById('epList').innerHTML=(s.eps||[]).map(e=>`<div class="ep-item" onclick="playEpisode(${e.n})"><div><b>Серия ${e.n}</b><small style="display:block;color:var(--muted)">${esc(e.title||'')}</small></div><span>▶</span></div>`).join('')||'<div class="empty">Нет серий</div>';
+}
+function playEpisode(n){
+  const s=(currentWatch.seasons||[])[currentSeason];const src=s?.source||'';
+  const box=document.getElementById('playerBox');
+  if(src&&(src.includes('<iframe')||src.startsWith('http'))){
+    box.innerHTML=src.includes('<iframe')?src:`<iframe src="${esc(src)}" allowfullscreen allow="autoplay;fullscreen"></iframe>`;
+  }else box.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:36px">▶</div><div>Серия ${n}</div><small style="color:#64748b">Источник не указан</small></div>`;
+  toast('Серия '+n);addXP(3);
+}
+
+/* ===== ADMIN ===== */
+function addContent(){
+  const title=document.getElementById('cTitle').value.trim();if(!title){alert('Укажи название');return}
+  content.push({id:Date.now(),title,type:document.getElementById('cType').value,year:+document.getElementById('cYear').value||null,poster:document.getElementById('cPoster').value.trim()||'🎬',desc:document.getElementById('cDesc').value.trim(),seasons:[]});
+  saveContent();document.getElementById('cTitle').value='';document.getElementById('cDesc').value='';
+  renderContentList();fillTitleSelect();updateStats();toast('Добавлено');
+}
+function renderContentList(){
+  document.getElementById('contentCount').textContent=content.length;
+  document.getElementById('contentList').innerHTML=content.length?content.map(c=>`<div class="item"><div><b>${esc(c.poster)} ${esc(c.title)}</b><small>${typeLabel(c.type)} · сезонов: ${(c.seasons||[]).length}</small></div>
+    <button class="btn-sm btn-danger" onclick="content=content.filter(x=>x.id!==${c.id});saveContent();renderContentList();fillTitleSelect();updateStats()">✕</button></div>`).join(''):'<div class="empty">Пусто</div>';
+}
+function fillTitleSelect(){
+  document.getElementById('vTitleSelect').innerHTML=content.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('')||'<option>Нет</option>';
+  loadSeasonsForAdmin();
+}
+function loadSeasonsForAdmin(){
+  const item=content.find(c=>c.id===+document.getElementById('vTitleSelect').value);
+  const box=document.getElementById('seasonsAdmin');
+  if(!item||!(item.seasons||[]).length){box.innerHTML='<div class="empty">Нет сезонов</div>';return}
+  box.innerHTML=item.seasons.map((s,i)=>`<div class="admin-card" style="margin-top:6px"><h4>Сезон ${s.num} · ${esc(s.voice||'—')}</h4>
+    <small class="muted">Серий: ${(s.eps||[]).length}</small>
+    <button class="btn-sm btn-danger" style="margin-top:6px" onclick="item.seasons.splice(${i},1);saveContent();loadSeasonsForAdmin();updateStats()">Удалить</button></div>`).join('');
+}
+function addSeason(){
+  const item=content.find(c=>c.id===+document.getElementById('vTitleSelect').value);if(!item)return;
+  const num=+document.getElementById('vSeason').value||1,count=+document.getElementById('vEpCount').value||1;
+  if(!item.seasons)item.seasons=[];
+  item.seasons.push({num,voice:document.getElementById('vVoice').value.trim()||'Озвучка',source:document.getElementById('vSource').value.trim(),eps:Array.from({length:count},(_,i)=>({n:i+1,title:'Серия '+(i+1)}))});
+  saveContent();loadSeasonsForAdmin();updateStats();toast('Сезон добавлен');
+}
+function adminTab(name){
+  document.querySelectorAll('#adminTabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  ['content','video','player','stats'].forEach(t=>document.getElementById('admin-'+t).style.display=t===name?'block':'none');
+  if(name==='stats')updateStats();if(name==='player')loadPlayerCfg();
+}
+function updateStats(){
+  document.getElementById('statTitles').textContent=content.length;
+  let s=0,e=0;content.forEach(c=>(c.seasons||[]).forEach(x=>{s++;e+=(x.eps||[]).length}));
+  document.getElementById('statSeasons').textContent=s;document.getElementById('statEps').textContent=e;
+  document.getElementById('statEvents').textContent=events.length;
+}
+function exportDB(){const b=new Blob([JSON.stringify({content,events,user,player:DB.get('player',{})},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mkp_export.json';a.click()}
+function clearDB(){content=[];saveContent();renderContentList();fillTitleSelect();updateStats();toast('Очищено')}
+function savePlayerConfig(){
+  DB.set('player',{site:document.getElementById('playerSite').value.trim(),traffic:document.getElementById('playerTraffic').value.trim(),contact:document.getElementById('playerContact').value.trim(),embed:document.getElementById('playerEmbed').value.trim()});
+  loadPlayerCfg();toast('Сохранено');
+}
+function loadPlayerCfg(){
+  const c=DB.get('player',{});
+  document.getElementById('playerSite').value=c.site||'';document.getElementById('playerTraffic').value=c.traffic||'';
+  document.getElementById('playerContact').value=c.contact||'';document.getElementById('playerEmbed').value=c.embed||'';
+  document.getElementById('cfgSite').textContent=c.site||'—';document.getElementById('cfgPlayer').textContent=c.embed?'подключён':'—';
+}
+
+/* ===== SCHEDULE ===== */
+let events=DB.get('events',[]),eventFilter='all';
+function renderEvents(){
+  let list=eventFilter==='all'?[...events]:events.filter(e=>e.type===eventFilter);
+  document.getElementById('eventCount').textContent=list.length;
+  const box=document.getElementById('events');
+  if(!list.length){box.innerHTML='<div class="empty">Пусто</div>';return}
+  list.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  box.innerHTML=list.map(e=>{const i=events.indexOf(e);return`<div class="item"><div><b>${esc(e.title)}</b><small>${esc(e.type)} · ${e.date.split('-').reverse().join('.')} · ${e.time}<br><span class="countdown" data-date="${e.date}" data-time="${e.time}"></span></small></div>
+    <button onclick="events.splice(${i},1);DB.set('events',events);renderEvents()">✕</button></div>`}).join('');
+  updateCountdown();updateNextEvent();
+}
+function filterEvents(t){eventFilter=t;document.querySelectorAll('#schedule .tabs button').forEach(b=>b.classList.toggle('active',b.dataset.type===t));renderEvents()}
+function addEvent(){
+  const title=document.getElementById('eventTitle').value.trim(),date=document.getElementById('eventDate').value,time=document.getElementById('eventTime').value,type=document.getElementById('eventType').value;
+  if(!title||!date||!time){alert('Заполни все поля');return}
+  events.push({title,date,time,type});DB.set('events',events);document.getElementById('eventTitle').value='';renderEvents();toast('Добавлено');addXP(5);
+}
+function updateCountdown(){
+  document.querySelectorAll('.countdown').forEach(el=>{
+    const d=new Date(el.dataset.date+'T'+el.dataset.time).getTime()-Date.now();
+    if(d<0){el.textContent='Время прошло';return}
+    const days=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4);
+    el.textContent=days?`Осталось ${days} дн. ${h} ч.`:`Осталось ${h} ч. ${m} мин.`;
+  });
+}
+function updateNextEvent(){
+  const up=events.map(e=>({...e,ts:new Date(e.date+'T'+e.time).getTime()})).filter(e=>e.ts>Date.now()).sort((a,b)=>a.ts-b.ts);
+  if(!up.length){document.getElementById('nextEventName').textContent='Нет предстоящих';document.getElementById('nextTimer').textContent='—';return}
+  const n=up[0],d=n.ts-Date.now();
+  document.getElementById('nextEventName').textContent=`${n.title} · ${n.type}`;
+  const days=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
+  document.getElementById('nextTimer').textContent=days>0?`${days}д ${h}ч ${m}м`:`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+setInterval(()=>{updateCountdown();updateNextEvent()},1000);
+
+/* ===== MUSIC / CALC / HELPERS / STUDY ===== */
+document.getElementById('audioFiles').addEventListener('change',()=>{
+  const files=[...document.getElementById('audioFiles').files];document.getElementById('tracks').innerHTML='';
+  files.forEach(f=>{const b=document.createElement('button');b.className='item';b.style.width='100%';b.textContent='▶ '+f.name;
+    b.onclick=()=>{document.getElementById('player').src=URL.createObjectURL(f);document.getElementById('trackName').textContent=f.name;document.getElementById('player').play()};
+    document.getElementById('tracks').appendChild(b)});
+});
+let expr='';
+function calcIn(v){expr+=v;document.getElementById('calcDisplay').value=expr}
+function calcClear(){expr='';document.getElementById('calcDisplay').value='0'}
+function calcEqual(){try{if(!/^[0-9+\-*/.() ]+$/.test(expr))throw 0;let r=Function('"use strict";return('+expr+')')();if(!Number.isFinite(r))throw 0;expr=String(Math.round(r*1e8)/1e8);document.getElementById('calcDisplay').value=expr}catch{document.getElementById('calcDisplay').value='Ошибка';expr=''}}
+function studyHelp(){
+  const s=document.getElementById('subject').value,q=document.getElementById('question').value.trim();
+  if(!q){alert('Напиши вопрос');return}
+  document.getElementById('studyResult').innerHTML=`<b>${esc(s)}</b><br>${esc(aiReply(q)).replace(/\n/g,'<br>')}`;
+  addXP(5);
+}
+function openHelper(type){
+  const panel=document.getElementById('helperPanel');panel.style.display='block';
+  if(type==='timer'){panel.innerHTML=`<b>⏱ Таймер</b><div class="row"><input id="timerMin" class="field" type="number" value="5" min="1"></div><div class="bigtime" id="timerDisplay">05:00</div><button class="primary" style="width:100%" onclick="startHelperTimer()">Старт</button>`}
+  else if(type==='notes'){panel.innerHTML=`<b>📝 Заметки</b><textarea id="notesArea" class="field" rows="4">${esc(DB.get('notes',''))}</textarea><button class="primary" style="width:100%" onclick="DB.set('notes',document.getElementById('notesArea').value);toast('Сохранено')">Сохранить</button>`}
+  else if(type==='convert'){panel.innerHTML=`<b>🔄 Конвертер</b><input id="convVal" class="field" type="number" value="1"><select id="convFrom" class="field"><option value="m">Метры</option><option value="km">Км</option><option value="cm">См</option></select><select id="convTo" class="field"><option value="km">Км</option><option value="m">Метры</option><option value="cm">См</option></select><button class="primary" style="width:100%" onclick="const v=+document.getElementById('convVal').value,f=document.getElementById('convFrom').value,t=document.getElementById('convTo').value,m={m:1,km:1000,cm:0.01};document.getElementById('convResult').textContent=v+' '+f+' = '+(v*m[f]/m[t])+' '+t">Конвертировать</button><div id="convResult" class="muted" style="margin-top:8px"></div>`}
+  else if(type==='random'){panel.innerHTML=`<b>🎲 Рандом</b><div class="row"><input id="rndMin" class="field" type="number" value="1"><input id="rndMax" class="field" type="number" value="100"></div><div class="bigtime" id="rndResult">—</div><button class="primary" style="width:100%" onclick="document.getElementById('rndResult').textContent=Math.floor(Math.random()*(+document.getElementById('rndMax').value-+document.getElementById('rndMin').value+1))+ +document.getElementById('rndMin').value">Сгенерировать</button>`}
+}
+let helperTimer=null;
+function startHelperTimer(){clearInterval(helperTimer);let left=(+document.getElementById('timerMin').value||1)*60;const el=document.getElementById('timerDisplay');helperTimer=setInterval(()=>{if(left<=0){clearInterval(helperTimer);el.textContent='Готово!';toast('Таймер!');return}left--;el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')},1000)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* INIT */
+updateUI();renderEvents();updateNextEvent();renderCatalog();
+</script>
+</body>
+</html>
