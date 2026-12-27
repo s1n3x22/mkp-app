@@ -227,15 +227,21 @@ button{border:0;cursor:pointer}
         <button data-filter="series" onclick="filterCatalog('series')">Сериалы</button>
       </div>
       <div class="catalog" id="catalog"></div>
-      <p class="muted" style="margin-top:12px">Контент из админ-панели. Плеер подключается после 2000 посетителей/сутки.</p>
+      <p class="muted" style="margin-top:12px">Нажми на тайтл → выбери серию → смотри. Можно вставить свою ссылку на видео.</p>
     </section>
 
     <section id="watch" class="page">
       <div class="backtitle"><button onclick="go('cinema')" style="background:transparent;font-size:18px">←</button><span id="watchTitle">Просмотр</span></div>
       <div class="player-box" id="playerBox">
-        <div style="text-align:center;padding:16px"><div style="font-size:36px">▶</div><div>Плеер</div><small style="color:#64748b">VideoHub / iframe</small></div>
+        <div style="text-align:center;padding:16px"><div style="font-size:36px">▶</div><div>Выберите серию</div></div>
       </div>
       <div class="screen"><b id="watchMeta">—</b><p class="muted" id="watchDesc" style="margin:6px 0 0"></p></div>
+      <div class="screen" style="margin-top:10px">
+        <b>Своя ссылка на видео</b>
+        <p class="muted" style="margin:4px 0 8px">YouTube, прямая .mp4 / .webm или код iframe</p>
+        <input id="customVideoUrl" class="field" placeholder="https://...">
+        <button class="primary" style="width:100%" onclick="playCustomUrl()">Смотреть</button>
+      </div>
       <div class="sectionhead"><h3>Сезоны</h3></div>
       <div class="season-list" id="seasonList"></div>
       <div class="sectionhead"><h3>Серии</h3></div>
@@ -413,79 +419,8 @@ button{border:0;cursor:pointer}
         <input id="nameInput" class="field" placeholder="Как тебя зовут?">
         <button class="primary" style="width:100%" onclick="saveName()">Сохранить</button>
       </div>
-      <div class="screen" style="margin-top:12px">
-        <b>⚙ Админ-панель</b>
-        <p class="muted">Управление контентом, плеером и базой</p>
-        <button class="btn-sm btn-blue" style="width:100%" onclick="go('admin')">Открыть админку</button>
-      </div>
     </section>
 
-    <!-- ADMIN -->
-    <section id="admin" class="page">
-      <div class="backtitle">⚙ Админ-панель</div>
-      <div class="tabs" id="adminTabs">
-        <button class="active" data-tab="content" onclick="adminTab('content')">Контент</button>
-        <button data-tab="video" onclick="adminTab('video')">Видео</button>
-        <button data-tab="player" onclick="adminTab('player')">Плеер</button>
-        <button data-tab="stats" onclick="adminTab('stats')">Статистика</button>
-      </div>
-      <div id="admin-content" class="admin-panel">
-        <div class="screen">
-          <b>Добавить тайтл</b>
-          <input id="cTitle" class="field" placeholder="Название">
-          <div class="row">
-            <select id="cType" class="field"><option value="anime">Аниме</option><option value="movie">Фильм</option><option value="series">Сериал</option></select>
-            <input id="cYear" class="field" type="number" placeholder="Год">
-          </div>
-          <input id="cPoster" class="field" placeholder="Эмодзи постера">
-          <textarea id="cDesc" class="field" rows="2" placeholder="Описание"></textarea>
-          <button class="primary" style="width:100%" onclick="addContent()">Добавить</button>
-        </div>
-        <div class="sectionhead"><h3>База</h3><span class="muted" id="contentCount">0</span></div>
-        <div id="contentList"></div>
-      </div>
-      <div id="admin-video" class="admin-panel" style="display:none">
-        <div class="screen">
-          <b>Сезоны и серии</b>
-          <select id="vTitleSelect" class="field" onchange="loadSeasonsForAdmin()"></select>
-          <div class="row">
-            <input id="vSeason" class="field" type="number" placeholder="Сезон" value="1">
-            <input id="vEpCount" class="field" type="number" placeholder="Серий" value="12">
-          </div>
-          <input id="vVoice" class="field" placeholder="Озвучка">
-          <input id="vSource" class="field" placeholder="URL / iframe плеера">
-          <button class="primary" style="width:100%" onclick="addSeason()">Добавить сезон</button>
-        </div>
-        <div id="seasonsAdmin"></div>
-      </div>
-      <div id="admin-player" class="admin-panel" style="display:none">
-        <div class="screen">
-          <b>Подключение VideoHub / CDN</b>
-          <p class="muted">Требования: от 2000 уников/сутки, Метрика, VideoHub первым</p>
-          <input id="playerSite" class="field" placeholder="https://site.ru">
-          <input id="playerTraffic" class="field" placeholder="Уников в сутки">
-          <input id="playerContact" class="field" placeholder="Telegram / email">
-          <input id="playerEmbed" class="field" placeholder="Код iframe плеера">
-          <button class="primary" style="width:100%" onclick="savePlayerConfig()">Сохранить</button>
-        </div>
-        <div class="screen" style="margin-top:10px">
-          <div class="list-item"><span>Сайт</span><span id="cfgSite" class="muted">—</span></div>
-          <div class="list-item"><span>Плеер</span><span id="cfgPlayer" class="muted">—</span></div>
-        </div>
-      </div>
-      <div id="admin-stats" class="admin-panel" style="display:none">
-        <div class="admin-grid">
-          <div class="admin-card"><h4>Тайтлов</h4><div class="bigtime" id="statTitles">0</div></div>
-          <div class="admin-card"><h4>Сезонов</h4><div class="bigtime" id="statSeasons">0</div></div>
-          <div class="admin-card"><h4>Серий</h4><div class="bigtime" id="statEps">0</div></div>
-          <div class="admin-card"><h4>Занятий</h4><div class="bigtime" id="statEvents">0</div></div>
-        </div>
-        <div class="screen" style="margin-top:10px">
-          <button class="btn-sm btn-blue" style="width:100%;margin-bottom:6px" onclick="exportDB()">Экспорт JSON</button>
-          <button class="btn-sm btn-danger" style="width:100%" onclick="if(confirm('Очистить базу?'))clearDB()">Очистить базу</button>
-        </div>
-      </div>
-    </section>
   </main>
 </div>
 
@@ -585,17 +520,30 @@ function useItem(key){
 }
 function shareApp(){
   const url=location.href;
-  const doShare=()=>{
-    addXP(1000);
-    toast('🎉 +1000 XP за то, что поделился!');
-  };
+  const text='Учёба, игры, аниме и ИИ в одном приложении!';
   if(navigator.share){
-    navigator.share({title:'MKP APP',text:'Учёба, игры, аниме и ИИ в одном приложении!',url})
-      .then(doShare)
-      .catch(()=>{ navigator.clipboard?.writeText(url); doShare(); });
+    navigator.share({title:'MKP APP',text,url})
+      .then(()=>{
+        addXP(1000);
+        toast('🎉 +1000 XP за то, что поделился!');
+      })
+      .catch(err=>{
+        // Пользователь отменил или ошибка — награду не даём
+        if(err && err.name==='AbortError'){
+          toast('Поделиться отменено');
+        } else {
+          toast('Не удалось открыть окно «Поделиться»');
+        }
+      });
   } else {
-    navigator.clipboard?.writeText(url);
-    doShare();
+    // Браузер без Web Share API — копируем ссылку, но XP не выдаём
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(()=>{
+        toast('Ссылка скопирована. Поделись ею вручную — XP за шаринг доступен только через системное окно');
+      }).catch(()=>toast('Скопируй ссылку из адресной строки и поделись'));
+    } else {
+      toast('Открой меню браузера → Поделиться. Награда только после реального шаринга');
+    }
   }
 }
 
@@ -605,7 +553,6 @@ function go(id){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
   window.scrollTo(0,0);
   if(id==='cinema')renderCatalog();
-  if(id==='admin'){renderContentList();fillTitleSelect();updateStats();loadPlayerCfg()}
   if(id==='schedule'){renderEvents();updateNextEvent()}
   if(id==='games'){document.getElementById('gameList').style.display='grid';document.getElementById('gameArea').style.display='none'}
   if(id==='profile')document.getElementById('nameInput').value=user.name||'';
@@ -902,12 +849,20 @@ function runSnake(){
 }
 
 /* ===== CONTENT ===== */
-let content=DB.get('content',[
-  {id:1,title:'Атака титанов',type:'anime',year:2013,poster:'⚔️',desc:'Эрен и друзья против титанов.',seasons:[{num:1,voice:'Anilibria',source:'',eps:[{n:1,title:'К тебе, 2000 лет спустя'},{n:2,title:'Тот день'}]}]},
-  {id:2,title:'Матрица',type:'movie',year:1999,poster:'🕶️',desc:'Нео узнаёт правду.',seasons:[]},
-  {id:3,title:'Клинок, рассекающий демонов',type:'anime',year:2019,poster:'🗡️',desc:'Танджиро становится охотником.',seasons:[{num:1,voice:'Anilibria',source:'',eps:[{n:1,title:'Жестокость'},{n:2,title:'Учитель Саканобу'}]}]},
-  {id:4,title:'Игра престолов',type:'series',year:2011,poster:'🐉',desc:'Борьба за Железный трон.',seasons:[{num:1,voice:'LostFilm',source:'',eps:[{n:1,title:'Зима близко'}]}]}
-]);
+const DEFAULT_CONTENT=[
+  {id:1,title:'Big Buck Bunny',type:'movie',year:2008,poster:'🐰',desc:'Бесплатный короткометражный фильм Blender Foundation. Полный просмотр.',seasons:[{num:1,voice:'Оригинал',source:'',eps:[{n:1,title:'Полный фильм',url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'}]}]},
+  {id:2,title:'Sintel',type:'movie',year:2010,poster:'🗡️',desc:'Фэнтези-короткометражка Blender. Полный просмотр бесплатно.',seasons:[{num:1,voice:'Оригинал',source:'',eps:[{n:1,title:'Полный фильм',url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4'}]}]},
+  {id:3,title:'Elephant\'s Dream',type:'movie',year:2006,poster:'🐘',desc:'Первый открытый фильм Blender. Полный просмотр.',seasons:[{num:1,voice:'Оригинал',source:'',eps:[{n:1,title:'Полный фильм',url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4'}]}]},
+  {id:4,title:'Tears of Steel',type:'movie',year:2012,poster:'🤖',desc:'Научная фантастика от Blender. Полный просмотр.',seasons:[{num:1,voice:'Оригинал',source:'',eps:[{n:1,title:'Полный фильм',url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4'}]}]},
+  {id:5,title:'Атака титанов',type:'anime',year:2013,poster:'⚔️',desc:'Официальный трейлер. Полные серии — вставь свою ссылку ниже.',seasons:[{num:1,voice:'Трейлер',source:'',eps:[{n:1,title:'Official Trailer',url:'https://www.youtube.com/watch?v=MGRm4IzK1SQ'}]}]},
+  {id:6,title:'Клинок, рассекающий демонов',type:'anime',year:2019,poster:'🗡️',desc:'Официальный трейлер. Полные серии — вставь свою ссылку.',seasons:[{num:1,voice:'Трейлер',source:'',eps:[{n:1,title:'Official Trailer',url:'https://www.youtube.com/watch?v=VQGCKyvzIM4'}]}]},
+  {id:7,title:'Матрица',type:'movie',year:1999,poster:'🕶️',desc:'Официальный трейлер. Полный фильм — вставь свою ссылку.',seasons:[{num:1,voice:'Трейлер',source:'',eps:[{n:1,title:'Official Trailer',url:'https://www.youtube.com/watch?v=vKQi3bBA1y8'}]}]},
+  {id:8,title:'For Bigger Blazes',type:'movie',year:2015,poster:'🔥',desc:'Демо-ролик Google. Короткое видео для проверки плеера.',seasons:[{num:1,voice:'Demo',source:'',eps:[{n:1,title:'Demo clip',url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'}]}]}
+];
+// Версия каталога: при обновлении сбрасываем старую пустую базу
+const CONTENT_VER=2;
+if(DB.get('content_ver',0)<CONTENT_VER){DB.set('content',DEFAULT_CONTENT);DB.set('content_ver',CONTENT_VER)}
+let content=DB.get('content',DEFAULT_CONTENT);
 let catalogFilter='all',currentWatch=null,currentSeason=0;
 function saveContent(){DB.set('content',content)}
 function typeLabel(t){return{anime:'Аниме',movie:'Фильм',series:'Сериал'}[t]||t}
@@ -926,8 +881,15 @@ function openWatch(id){
   document.getElementById('watchTitle').textContent=currentWatch.title;
   document.getElementById('watchMeta').textContent=`${typeLabel(currentWatch.type)} · ${currentWatch.year||'—'}`;
   document.getElementById('watchDesc').textContent=currentWatch.desc||'';
-  renderSeasons();document.getElementById('playerBox').innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:36px">▶</div><div>Выберите серию</div></div>`;
+  const urlInput=document.getElementById('customVideoUrl');if(urlInput)urlInput.value='';
+  renderSeasons();
+  document.getElementById('playerBox').innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:36px">▶</div><div>Выберите серию</div></div>`;
   go('watch');
+  // Автозапуск, если одна серия с URL
+  const seasons=currentWatch.seasons||[];
+  if(seasons.length===1&&(seasons[0].eps||[]).length===1&&(seasons[0].eps[0].url||seasons[0].source)){
+    playEpisode(seasons[0].eps[0].n);
+  }
 }
 function renderSeasons(){
   const seasons=currentWatch.seasons||[];
@@ -937,69 +899,60 @@ function renderSeasons(){
   const s=seasons[currentSeason];
   document.getElementById('epList').innerHTML=(s.eps||[]).map(e=>`<div class="ep-item" onclick="playEpisode(${e.n})"><div><b>Серия ${e.n}</b><small style="display:block;color:var(--muted)">${esc(e.title||'')}</small></div><span>▶</span></div>`).join('')||'<div class="empty">Нет серий</div>';
 }
-function playEpisode(n){
-  const s=(currentWatch.seasons||[])[currentSeason];const src=s?.source||'';
+function youtubeId(url){
+  if(!url)return null;
+  const m=String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/))([A-Za-z0-9_-]{6,})/);
+  return m?m[1]:null;
+}
+function isDirectVideo(url){
+  return /\.(mp4|webm|ogg|m3u8)(\?|$)/i.test(url||'')||/gtv-videos-bucket|commondatastorage\.googleapis/i.test(url||'');
+}
+function renderPlayer(src){
   const box=document.getElementById('playerBox');
-  if(src&&(src.includes('<iframe')||src.startsWith('http'))){
-    box.innerHTML=src.includes('<iframe')?src:`<iframe src="${esc(src)}" allowfullscreen allow="autoplay;fullscreen"></iframe>`;
-  }else box.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:36px">▶</div><div>Серия ${n}</div><small style="color:#64748b">Источник не указан</small></div>`;
-  toast('Серия '+n);addXP(3);
+  if(!src||!String(src).trim()){
+    box.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:36px">▶</div><div>Источник не указан</div><small style="color:#64748b">Вставь ссылку ниже</small></div>`;
+    return;
+  }
+  const raw=String(src).trim();
+  if(raw.includes('<iframe')){
+    box.innerHTML=raw;
+    return;
+  }
+  const yt=youtubeId(raw);
+  if(yt){
+    box.innerHTML=`<iframe src="https://www.youtube.com/embed/${yt}?rel=0&modestbranding=1" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen"></iframe>`;
+    return;
+  }
+  if(isDirectVideo(raw)||raw.startsWith('http')){
+    if(isDirectVideo(raw)){
+      box.innerHTML=`<video controls playsinline autoplay style="width:100%;height:100%;background:#000" src="${esc(raw)}"></video>`;
+    }else{
+      box.innerHTML=`<iframe src="${esc(raw)}" allowfullscreen allow="autoplay;fullscreen;encrypted-media"></iframe>`;
+    }
+    return;
+  }
+  box.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:36px">▶</div><div>Не удалось открыть</div><small style="color:#64748b">Проверь ссылку</small></div>`;
+}
+function playEpisode(n){
+  const s=(currentWatch.seasons||[])[currentSeason];
+  const ep=(s?.eps||[]).find(e=>e.n===n);
+  const src=ep?.url||s?.source||'';
+  renderPlayer(src);
+  document.querySelectorAll('.ep-item').forEach(el=>el.classList.remove('active'));
+  const items=document.querySelectorAll('.ep-item');
+  items.forEach(el=>{if(el.textContent.includes('Серия '+n))el.classList.add('active')});
+  toast(ep?.title?ep.title:('Серия '+n));
+  addXP(3);
+}
+function playCustomUrl(){
+  const v=document.getElementById('customVideoUrl')?.value?.trim();
+  if(!v){toast('Вставь ссылку на видео');return}
+  renderPlayer(v);
+  toast('Воспроизведение');
+  addXP(3);
 }
 
 /* ===== ADMIN ===== */
-function addContent(){
-  const title=document.getElementById('cTitle').value.trim();if(!title){alert('Укажи название');return}
-  content.push({id:Date.now(),title,type:document.getElementById('cType').value,year:+document.getElementById('cYear').value||null,poster:document.getElementById('cPoster').value.trim()||'🎬',desc:document.getElementById('cDesc').value.trim(),seasons:[]});
-  saveContent();document.getElementById('cTitle').value='';document.getElementById('cDesc').value='';
-  renderContentList();fillTitleSelect();updateStats();toast('Добавлено');
-}
-function renderContentList(){
-  document.getElementById('contentCount').textContent=content.length;
-  document.getElementById('contentList').innerHTML=content.length?content.map(c=>`<div class="item"><div><b>${esc(c.poster)} ${esc(c.title)}</b><small>${typeLabel(c.type)} · сезонов: ${(c.seasons||[]).length}</small></div>
-    <button class="btn-sm btn-danger" onclick="content=content.filter(x=>x.id!==${c.id});saveContent();renderContentList();fillTitleSelect();updateStats()">✕</button></div>`).join(''):'<div class="empty">Пусто</div>';
-}
-function fillTitleSelect(){
-  document.getElementById('vTitleSelect').innerHTML=content.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('')||'<option>Нет</option>';
-  loadSeasonsForAdmin();
-}
-function loadSeasonsForAdmin(){
-  const item=content.find(c=>c.id===+document.getElementById('vTitleSelect').value);
-  const box=document.getElementById('seasonsAdmin');
-  if(!item||!(item.seasons||[]).length){box.innerHTML='<div class="empty">Нет сезонов</div>';return}
-  box.innerHTML=item.seasons.map((s,i)=>`<div class="admin-card" style="margin-top:6px"><h4>Сезон ${s.num} · ${esc(s.voice||'—')}</h4>
-    <small class="muted">Серий: ${(s.eps||[]).length}</small>
-    <button class="btn-sm btn-danger" style="margin-top:6px" onclick="item.seasons.splice(${i},1);saveContent();loadSeasonsForAdmin();updateStats()">Удалить</button></div>`).join('');
-}
-function addSeason(){
-  const item=content.find(c=>c.id===+document.getElementById('vTitleSelect').value);if(!item)return;
-  const num=+document.getElementById('vSeason').value||1,count=+document.getElementById('vEpCount').value||1;
-  if(!item.seasons)item.seasons=[];
-  item.seasons.push({num,voice:document.getElementById('vVoice').value.trim()||'Озвучка',source:document.getElementById('vSource').value.trim(),eps:Array.from({length:count},(_,i)=>({n:i+1,title:'Серия '+(i+1)}))});
-  saveContent();loadSeasonsForAdmin();updateStats();toast('Сезон добавлен');
-}
-function adminTab(name){
-  document.querySelectorAll('#adminTabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
-  ['content','video','player','stats'].forEach(t=>document.getElementById('admin-'+t).style.display=t===name?'block':'none');
-  if(name==='stats')updateStats();if(name==='player')loadPlayerCfg();
-}
-function updateStats(){
-  document.getElementById('statTitles').textContent=content.length;
-  let s=0,e=0;content.forEach(c=>(c.seasons||[]).forEach(x=>{s++;e+=(x.eps||[]).length}));
-  document.getElementById('statSeasons').textContent=s;document.getElementById('statEps').textContent=e;
-  document.getElementById('statEvents').textContent=events.length;
-}
-function exportDB(){const b=new Blob([JSON.stringify({content,events,user,player:DB.get('player',{})},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mkp_export.json';a.click()}
-function clearDB(){content=[];saveContent();renderContentList();fillTitleSelect();updateStats();toast('Очищено')}
-function savePlayerConfig(){
-  DB.set('player',{site:document.getElementById('playerSite').value.trim(),traffic:document.getElementById('playerTraffic').value.trim(),contact:document.getElementById('playerContact').value.trim(),embed:document.getElementById('playerEmbed').value.trim()});
-  loadPlayerCfg();toast('Сохранено');
-}
-function loadPlayerCfg(){
-  const c=DB.get('player',{});
-  document.getElementById('playerSite').value=c.site||'';document.getElementById('playerTraffic').value=c.traffic||'';
-  document.getElementById('playerContact').value=c.contact||'';document.getElementById('playerEmbed').value=c.embed||'';
-  document.getElementById('cfgSite').textContent=c.site||'—';document.getElementById('cfgPlayer').textContent=c.embed?'подключён':'—';
-}
 
 /* ===== SCHEDULE ===== */
 let events=DB.get('events',[]),eventFilter='all';
